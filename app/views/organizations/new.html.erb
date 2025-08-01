@@ -1,0 +1,50 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+          <h3 class="card-title mb-0">Create Your Organization</h3>
+        </div>
+        <div class="card-body p-4">
+          <%= form_with model: @organization, local: true, class: "needs-validation", novalidate: true do |form| %>
+            <div class="mb-3">
+              <%= form.label :name, class: "form-label" %>
+              <%= form.text_field :name, class: "form-control", placeholder: "Enter organization name", required: true %>
+              <div class="invalid-feedback">
+                Please provide a valid organization name.
+              </div>
+            </div>
+            
+            <div class="mb-3">
+              <%= form.label :email, "Organization Email", class: "form-label" %>
+              <%= form.email_field :email, class: "form-control", placeholder: "contact@yourcompany.com", required: true %>
+              <div class="invalid-feedback">
+                Please provide a valid email address.
+              </div>
+            </div>
+            
+            <div class="mb-4">
+              <h6 class="mb-2">Plan Selection</h6>
+              <div class="form-check">
+                <%= form.radio_button :plan, "free", checked: true, class: "form-check-input" %>
+                <%= form.label :plan_free, "Free Plan - 1 Project", class: "form-check-label" %>
+              </div>
+              <div class="form-check">
+                <%= form.radio_button :plan, "premium", class: "form-check-input" %>
+                <%= form.label :plan_premium, "Premium Plan - Unlimited Projects ($29/month)", class: "form-check-label" %>
+              </div>
+            </div>
+            
+            <div class="d-grid">
+              <%= form.submit "Create Organization", class: "btn btn-primary btn-lg" %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+      
+      <div class="text-center mt-3">
+        <%= link_to "Back to Home", root_path, class: "btn btn-outline-secondary" %>
+      </div>
+    </div>
+  </div>
+</div>

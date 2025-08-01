@@ -1,0 +1,191 @@
+<div class="container-fluid py-4">
+  <div class="row">
+    <div class="col-12">
+      <!-- Page Header -->
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <h1 class="h2 mb-1">All Projects</h1>
+          <p class="text-muted mb-0">
+            <% if current_user.admin? %>
+              Manage all projects in your organization
+            <% else %>
+              Projects you have access to
+            <% end %>
+          </p>
+        </div>
+        <div>
+          <% if current_user.admin? && current_user.organization.can_create_project? %>
+            <%= link_to "New Project", new_project_path, class: "btn btn-primary" %>
+          <% elsif current_user.admin? %>
+            <span class="text-muted">Project limit reached - 
+              <%= link_to "Upgrade to Premium", organization_path(current_user.organization), class: "text-decoration-none" %>
+            </span>
+          <% end %>
+        </div>
+      </div>
+
+      <!-- Projects Grid -->
+      <% if @projects.any? %>
+        <div class="row">
+          <% @projects.each do |project| %>
+            <div class="col-lg-4 col-md-6 mb-4">
+              <div class="card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                  <h5 class="card-title mb-0">
+                    <%= link_to project.name, project, class: "text-decoration-none" %>
+                  </h5>
+                  <div>
+                    <% if project.completion_date && project.completion_date < Date.current %>
+                      <span class="badge bg-warning">Overdue</span>
+                    <% elsif project.completion_date && project.completion_date <= Date.current + 7.days %>
+                      <span class="badge bg-info">Due Soon</span>
+                    <% else %>
+                      <span class="badge bg-success">Active</span>
+                    <% end %>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <% if project.description.present? %>
+                    <p class="card-text text-muted"><%= truncate(project.description, length: 100) %></p>
+                  <% else %>
+                    <p class="card-text text-muted fst-italic">No description provided</p>
+                  <% end %>
+                  
+                  <!-- Project Stats -->
+                  <div class="row text-center mb-3">
+                    <div class="col-4">
+                      <div class="border-end">
+                        <h6 class="text-primary mb-0"><%= project.project_assignments.count %></h6>
+                        <small class="text-muted">Members</small>
+                      </div>
+                    </div>
+                    <div class="col-4">
+                      <div class="border-end">
+                        <h6 class="text-success mb-0"><%= project.artifacts.count %></h6>
+                        <small class="text-muted">Files</small>
+                      </div>
+                    </div>
+                    <div class="col-4">
+                      <h6 class="text-info mb-0">
+                        <% if project.completion_date %>
+                          <%= time_ago_in_words(project.completion_date) %>
+                        <% else %>
+                          ∞
+                        <% end %>
+                      </h6>
+                      <small class="text-muted">Due</small>
+                    </div>
+                  </div>
+                  
+                  <!-- Project Team Preview -->
+                  <% if project.project_assignments.any? %>
+                    <div class="mb-3">
+                      <small class="text-muted d-block mb-2">Team Members:</small>
+                      <div class="d-flex flex-wrap">
+                        <% project.project_assignments.includes(:user).limit(5).each do |assignment| %>
+                          <div class="avatar-circle bg-secondary text-white me-1 mb-1" 
+                               style="width: 30px; height: 30px; font-size: 11px;"
+                               data-bs-toggle="tooltip" 
+                               data-bs-placement="top" 
+                               title="<%= assignment.user.full_name %>">
+                            <%= assignment.user.first_name.first.upcase %><%= assignment.user.last_name.first.upcase %>
+                          </div>
+                        <% end %>
+                        <% if project.project_assignments.count > 5 %>
+                          <div class="avatar-circle bg-light text-muted me-1 mb-1" 
+                               style="width: 30px; height: 30px; font-size: 10px;"
+                               data-bs-toggle="tooltip" 
+                               data-bs-placement="top" 
+                               title="<%= project.project_assignments.count - 5 %> more members">
+                            +<%= project.project_assignments.count - 5 %>
+                          </div>
+                        <% end %>
+                      </div>
+                    </div>
+                  <% else %>
+                    <div class="mb-3">
+                      <small class="text-muted">No team members assigned</small>
+                    </div>
+                  <% end %>
+                  
+                  <!-- Project Dates -->
+                  <div class="small text-muted mb-3">
+                    <div class="d-flex justify-content-between">
+                      <span><i class="bi bi-calendar-plus me-1"></i>Created <%= project.created_at.strftime("%b %d, %Y") %></span>
+                      <% if project.completion_date %>
+                        <span><i class="bi bi-calendar-event me-1"></i>Due <%= project.completion_date.strftime("%b %d, %Y") %></span>
+                      <% end %>
+                    </div>
+                  </div>
+                </div>
+                <div class="card-footer bg-transparent">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <div class="btn-group btn-group-sm" role="group">
+                      <%= link_to "View", project, class: "btn btn-outline-primary btn-sm" %>
+                      <% if current_user.admin? && current_user.organization == project.organization %>
+                        <%= link_to "Edit", edit_project_path(project), class: "btn btn-outline-secondary btn-sm" %>
+                      <% end %>
+                    </div>
+                    <small class="text-muted">
+                      <i class="bi bi-building me-1"></i><%= project.organization.name %>
+                    </small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <% end %>
+        </div>
+        
+        <!-- Pagination if needed -->
+        <% if respond_to?(:paginate) && @projects.respond_to?(:current_page) %>
+          <div class="d-flex justify-content-center mt-4">
+            <%= paginate @projects %>
+          </div>
+        <% end %>
+        
+      <% else %>
+        <!-- Empty State -->
+        <div class="text-center py-5">
+          <i class="bi bi-folder text-muted" style="font-size: 4rem;"></i>
+          <h3 class="text-muted mt-3">No Projects Found</h3>
+          <% if current_user.admin? %>
+            <p class="text-muted mb-4">Get started by creating your first project</p>
+            <% if current_user.organization.can_create_project? %>
+              <%= link_to "Create First Project", new_project_path, class: "btn btn-primary" %>
+            <% else %>
+              <p class="text-muted">Project limit reached. 
+                <%= link_to "Upgrade to Premium", organization_path(current_user.organization), class: "btn btn-outline-primary" %>
+              </p>
+            <% end %>
+          <% else %>
+            <p class="text-muted">You haven't been assigned to any projects yet. Contact your organization admin to get started.</p>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<style>
+  .avatar-circle {
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+  }
+  
+  .card {
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    border: 1px solid rgba(0, 0, 0, 0.125);
+    transition: box-shadow 0.15s ease-in-out;
+  }
+  
+  .card:hover {
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+  }
+  
+  .card-title a:hover {
+    color: var(--bs-primary) !important;
+  }
+</style>

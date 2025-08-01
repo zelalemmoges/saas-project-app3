@@ -1,0 +1,83 @@
+<!-- Hero Section -->
+<section class="bg-primary text-white py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <h1 class="display-4 fw-bold mb-4">Manage Projects Like a Pro</h1>
+        <p class="lead mb-4">Streamline your team's workflow with our powerful project management platform. Collaborate seamlessly, track progress, and deliver results.</p>
+        <div class="d-flex gap-3">
+          <%= link_to "Get Started Free", new_user_registration_path, class: "btn btn-light btn-lg" %>
+          <%= link_to "View Plans", plans_path, class: "btn btn-outline-light btn-lg" %>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="text-center">
+          <i class="fas fa-project-diagram" style="font-size: 200px; opacity: 0.8;"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5">
+  <div class="container">
+    <div class="row text-center mb-5">
+      <div class="col-12">
+        <h2 class="display-5 fw-bold mb-3">Why Choose ProjectManager Pro?</h2>
+        <p class="lead text-muted">Everything you need to manage projects efficiently</p>
+      </div>
+    </div>
+    
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body text-center p-4">
+            <div class="mb-3">
+              <i class="fas fa-users text-primary" style="font-size: 3rem;"></i>
+            </div>
+            <h5 class="card-title">Team Collaboration</h5>
+            <p class="card-text">Invite team members, assign projects, and collaborate in real-time with role-based access control.</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body text-center p-4">
+            <div class="mb-3">
+              <i class="fas fa-file-upload text-primary" style="font-size: 3rem;"></i>
+            </div>
+            <h5 class="card-title">File Management</h5>
+            <p class="card-text">Upload, organize, and share project files and documents with your team members securely.</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body text-center p-4">
+            <div class="mb-3">
+              <i class="fas fa-chart-line text-primary" style="font-size: 3rem;"></i>
+            </div>
+            <h5 class="card-title">Progress Tracking</h5>
+            <p class="card-text">Monitor project progress, set deadlines, and keep your team on track with detailed insights.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="bg-light py-5">
+  <div class="container">
+    <div class="row text-center">
+      <div class="col-12">
+        <h2 class="display-6 fw-bold mb-3">Ready to Get Started?</h2>
+        <p class="lead mb-4">Join thousands of teams already using ProjectManager Pro</p>
+        <%= link_to "Start Your Free Trial", new_user_registration_path, class: "btn btn-primary btn-lg" %>
+      </div>
+    </div>
+  </div>
+</section>

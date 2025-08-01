@@ -1,0 +1,37 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+          <h3 class="card-title mb-0">Upload File</h3>
+          <p class="card-text mb-0 mt-2">Project: <%= @project.name %></p>
+        </div>
+        <div class="card-body p-4">
+          <%= form_with model: [@project, @artifact], local: true, multipart: true, class: "needs-validation", novalidate: true do |form| %>
+            <div class="mb-3">
+              <%= form.label :name, "File Name", class: "form-label" %>
+              <%= form.text_field :name, class: "form-control", placeholder: "Enter file name", required: true %>
+              <div class="invalid-feedback">
+                Please provide a file name.
+              </div>
+            </div>
+            
+            <div class="mb-4">
+              <%= form.label :file, "Choose File", class: "form-label" %>
+              <%= form.file_field :file, class: "form-control", required: true, accept: "*/*" %>
+              <div class="form-text">Upload documents, images, or any project-related files</div>
+              <div class="invalid-feedback">
+                Please select a file to upload.
+              </div>
+            </div>
+            
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+              <%= link_to "Cancel", @project, class: "btn btn-outline-secondary" %>
+              <%= form.submit "Upload File", class: "btn btn-primary" %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

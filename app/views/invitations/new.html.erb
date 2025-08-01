@@ -1,0 +1,124 @@
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card">
+        <div class="card-header">
+          <h4 class="mb-0">
+            <i class="bi bi-person-plus me-2"></i>Invite New Member
+          </h4>
+          <p class="text-muted mb-0">Send an invitation to join <%= @organization.name %></p>
+        </div>
+        <div class="card-body">
+          <%= form_with model: [@organization, @invitation], local: true do |form| %>
+            <% if @invitation.errors.any? %>
+              <div class="alert alert-danger">
+                <h6>Please fix the following errors:</h6>
+                <ul class="mb-0">
+                  <% @invitation.errors.full_messages.each do |message| %>
+                    <li><%= message %></li>
+                  <% end %>
+                </ul>
+              </div>
+            <% end %>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <%= form.label :first_name, "First Name", class: "form-label" %>
+                <%= form.text_field :first_name, class: "form-control", required: true %>
+              </div>
+              <div class="col-md-6 mb-3">
+                <%= form.label :last_name, "Last Name", class: "form-label" %>
+                <%= form.text_field :last_name, class: "form-control", required: true %>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <%= form.label :email, "Email Address", class: "form-label" %>
+              <%= form.email_field :email, class: "form-control", required: true %>
+              <div class="form-text">An invitation will be sent to this email address.</div>
+            </div>
+
+            <div class="mb-4">
+              <%= form.label :role, "Role", class: "form-label" %>
+              <%= form.select :role, 
+                              options_for_select([
+                                ['Employee - Can access assigned projects', 'employee'],
+                                ['Admin - Can manage organization and all projects', 'admin']
+                              ]), 
+                              { prompt: "Select a role..." }, 
+                              { class: "form-select", required: true } %>
+              <div class="form-text">
+                <strong>Employee:</strong> Can access assigned projects and upload files<br>
+                <strong>Admin:</strong> Can manage the organization, create projects, and invite members
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-between">
+              <%= link_to "Cancel", @organization, class: "btn btn-secondary" %>
+              <div>
+                <%= form.submit "Send Invitation", class: "btn btn-outline-primary me-2" %>
+                <button type="button" class="btn btn-success" onclick="addDirectly()">Add Directly</button>
+              </div>
+            </div>
+            
+            <div class="mt-3">
+              <div class="alert alert-info">
+                <h6><i class="bi bi-info-circle me-2"></i>Two ways to add members:</h6>
+                <ul class="mb-0">
+                  <li><strong>Send Invitation:</strong> User receives an email with a link to set their own password</li>
+                  <li><strong>Add Directly:</strong> User is created immediately with a temporary password (you'll see the password)</li>
+                </ul>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function addDirectly() {
+  const firstName = document.getElementById('invitation_first_name').value;
+  const lastName = document.getElementById('invitation_last_name').value;
+  const email = document.getElementById('invitation_email').value;
+  const role = document.getElementById('invitation_role').value;
+  
+  if (!firstName || !lastName || !email || !role) {
+    alert('Please fill in all fields before adding directly.');
+    return;
+  }
+  
+  // Create a form to submit the direct add request
+  const form = document.createElement('form');
+  form.method = 'POST';
+  form.action = '<%= direct_add_organization_invitations_path(@organization) %>';
+  
+  // Add CSRF token
+  const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+  const csrfInput = document.createElement('input');
+  csrfInput.type = 'hidden';
+  csrfInput.name = 'authenticity_token';
+  csrfInput.value = csrfToken;
+  form.appendChild(csrfInput);
+  
+  // Add form data
+  const fields = {
+    'first_name': firstName,
+    'last_name': lastName,
+    'email': email,
+    'role': role
+  };
+  
+  for (const [key, value] of Object.entries(fields)) {
+    const input = document.createElement('input');
+    input.type = 'hidden';
+    input.name = key;
+    input.value = value;
+    form.appendChild(input);
+  }
+  
+  document.body.appendChild(form);
+  form.submit();
+}
+</script>

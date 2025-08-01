@@ -1,0 +1,153 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow">
+        <div class="card-header bg-warning text-dark text-center">
+          <h2 class="mb-0">
+            <i class="bi bi-star-fill me-2"></i>Upgrade to Premium
+          </h2>
+          <p class="mb-0 mt-2">Unlock unlimited projects and premium features</p>
+        </div>
+        <div class="card-body p-4">
+          
+          <!-- Plan Comparison -->
+          <div class="row mb-4">
+            <div class="col-md-6">
+              <div class="card border">
+                <div class="card-header text-center">
+                  <h5 class="mb-0">Free Plan</h5>
+                </div>
+                <div class="card-body text-center">
+                  <h3 class="text-muted">$0<span class="fs-6">/month</span></h3>
+                  <ul class="list-unstyled">
+                    <li><i class="bi bi-check text-success me-2"></i>1 Project</li>
+                    <li><i class="bi bi-check text-success me-2"></i>Basic file uploads</li>
+                    <li><i class="bi bi-check text-success me-2"></i>Team collaboration</li>
+                    <li class="text-muted"><i class="bi bi-x text-danger me-2"></i>Limited features</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="card border-warning">
+                <div class="card-header bg-warning text-dark text-center">
+                  <h5 class="mb-0">Premium Plan</h5>
+                  <span class="badge bg-danger">RECOMMENDED</span>
+                </div>
+                <div class="card-body text-center">
+                  <h3 class="text-warning">$29<span class="fs-6">/month</span></h3>
+                  <ul class="list-unstyled">
+                    <li><i class="bi bi-check text-success me-2"></i>Unlimited Projects</li>
+                    <li><i class="bi bi-check text-success me-2"></i>Advanced file management</li>
+                    <li><i class="bi bi-check text-success me-2"></i>Priority support</li>
+                    <li><i class="bi bi-check text-success me-2"></i>Analytics & reports</li>
+                    <li><i class="bi bi-check text-success me-2"></i>Custom branding</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Payment Form -->
+          <div class="card border-primary">
+            <div class="card-header bg-primary text-white">
+              <h5 class="mb-0">
+                <i class="bi bi-credit-card me-2"></i>Payment Information
+              </h5>
+            </div>
+            <div class="card-body">
+              <%= form_with url: plan_upgrade_path, method: :post, local: true do |form| %>
+                
+                <div class="row">
+                  <div class="col-12 mb-3">
+                    <%= form.label :card_number, "Card Number", class: "form-label" %>
+                    <%= form.text_field "credit_card[number]", 
+                                        class: "form-control", 
+                                        placeholder: "1234 5678 9012 3456",
+                                        maxlength: 19,
+                                        pattern: "[0-9\s]{13,19}",
+                                        required: true %>
+                    <div class="form-text">Enter a 16-digit card number</div>
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <%= form.label :expiry, "Expiry Date", class: "form-label" %>
+                    <%= form.text_field "credit_card[expiry]", 
+                                        class: "form-control", 
+                                        placeholder: "MM/YY",
+                                        maxlength: 5,
+                                        pattern: "\d{2}/\d{2}",
+                                        required: true %>
+                    <div class="form-text">Format: MM/YY</div>
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <%= form.label :cvv, "CVV", class: "form-label" %>
+                    <%= form.text_field "credit_card[cvv]", 
+                                        class: "form-control", 
+                                        placeholder: "123",
+                                        maxlength: 4,
+                                        pattern: "\d{3,4}",
+                                        required: true %>
+                    <div class="form-text">3 or 4 digit security code</div>
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-12 mb-3">
+                    <%= form.label :name, "Cardholder Name", class: "form-label" %>
+                    <%= form.text_field "credit_card[name]", 
+                                        class: "form-control", 
+                                        placeholder: "John Doe",
+                                        required: true %>
+                  </div>
+                </div>
+
+                <div class="alert alert-info">
+                  <i class="bi bi-info-circle me-2"></i>
+                  <strong>Demo Mode:</strong> This is a demonstration. Any valid-looking card details will be accepted. 
+                  No real charges will be made.
+                </div>
+
+                <div class="d-grid gap-2">
+                  <%= form.submit "Upgrade to Premium - $29/month", 
+                                  class: "btn btn-warning btn-lg",
+                                  data: { confirm: "You will be charged $29/month. Continue?" } %>
+                </div>
+              <% end %>
+            </div>
+          </div>
+
+          <div class="text-center mt-4">
+            <%= link_to "Cancel", @organization, class: "btn btn-outline-secondary" %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Auto-format card number with spaces
+document.querySelector('input[name="credit_card[number]"]').addEventListener('input', function(e) {
+  let value = e.target.value.replace(/\s/g, '');
+  if (value.length > 16) value = value.substr(0, 16);
+  value = value.replace(/(\d{4})(?=\d)/g, '$1 ');
+  e.target.value = value;
+});
+
+// Auto-format expiry date
+document.querySelector('input[name="credit_card[expiry]"]').addEventListener('input', function(e) {
+  let value = e.target.value.replace(/\D/g, '');
+  if (value.length >= 2) {
+    value = value.substr(0, 2) + '/' + value.substr(2, 2);
+  }
+  e.target.value = value;
+});
+
+// Only allow numbers for CVV
+document.querySelector('input[name="credit_card[cvv]"]').addEventListener('input', function(e) {
+  e.target.value = e.target.value.replace(/\D/g, '');
+});
+</script> 

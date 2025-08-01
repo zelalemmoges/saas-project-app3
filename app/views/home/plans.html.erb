@@ -1,0 +1,142 @@
+<!-- Plans Header -->
+<section class="bg-primary text-white py-5">
+  <div class="container">
+    <div class="row text-center">
+      <div class="col-12">
+        <h1 class="display-4 fw-bold mb-3">Choose Your Plan</h1>
+        <p class="lead">Start free and upgrade as your team grows</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Plans Comparison -->
+<section class="py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <!-- Free Plan -->
+      <div class="col-lg-5 mb-4">
+        <div class="card h-100 shadow-sm">
+          <div class="card-header bg-light text-center py-4">
+            <h3 class="card-title mb-0">Free Plan</h3>
+            <div class="mt-3">
+              <span class="display-4 fw-bold">$0</span>
+              <span class="text-muted">/month</span>
+            </div>
+          </div>
+          <div class="card-body p-4">
+            <ul class="list-unstyled">
+              <li class="mb-3">
+                <i class="fas fa-check text-success me-2"></i>
+                <strong>1 Project</strong>
+              </li>
+              <li class="mb-3">
+                <i class="fas fa-check text-success me-2"></i>
+                <strong>Unlimited Users</strong> per project
+              </li>
+              <li class="mb-3">
+                <i class="fas fa-check text-success me-2"></i>
+                <strong>File Upload & Management</strong>
+              </li>
+              <li class="mb-3">
+                <i class="fas fa-check text-success me-2"></i>
+                <strong>Team Collaboration</strong>
+              </li>
+              <li class="mb-3">
+                <i class="fas fa-check text-success me-2"></i>
+                <strong>Basic Project Tracking</strong>
+              </li>
+              <li class="mb-3">
+                <i class="fas fa-times text-danger me-2"></i>
+                <span class="text-muted">No project switching until deleted</span>
+              </li>
+            </ul>
+          </div>
+          <div class="card-footer bg-white p-4">
+            <%= link_to "Get Started Free", new_user_registration_path, class: "btn btn-outline-primary btn-lg w-100" %>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Premium Plan -->
+      <div class="col-lg-5 mb-4">
+        <div class="card h-100 shadow-lg border-primary">
+          <div class="card-header bg-primary text-white text-center py-4">
+            <h3 class="card-title mb-0">Premium Plan</h3>
+            <div class="mt-3">
+              <span class="display-4 fw-bold">$29</span>
+              <span class="opacity-75">/month</span>
+            </div>
+            <div class="mt-2">
+              <span class="badge bg-warning text-dark">Most Popular</span>
+            </div>
+          </div>
+          <div class="card-body p-4">
+            <ul class="list-unstyled">
+              <li class="mb-3">
+                <i class="fas fa-check text-success me-2"></i>
+                <strong>Unlimited Projects</strong>
+              </li>
+              <li class="mb-3">
+                <i class="fas fa-check text-success me-2"></i>
+                <strong>Unlimited Users</strong> per project
+              </li>
+              <li class="mb-3">
+                <i class="fas fa-check text-success me-2"></i>
+                <strong>Advanced File Management</strong>
+              </li>
+              <li class="mb-3">
+                <i class="fas fa-check text-success me-2"></i>
+                <strong>Full Team Collaboration</strong>
+              </li>
+              <li class="mb-3">
+                <i class="fas fa-check text-success me-2"></i>
+                <strong>Advanced Project Tracking</strong>
+              </li>
+              <li class="mb-3">
+                <i class="fas fa-check text-success me-2"></i>
+                <strong>Project Switching & Management</strong>
+              </li>
+              <li class="mb-3">
+                <i class="fas fa-check text-success me-2"></i>
+                <strong>Priority Support</strong>
+              </li>
+            </ul>
+          </div>
+          <div class="card-footer bg-white p-4">
+            <%= link_to "Start Premium Trial", new_user_registration_path, class: "btn btn-primary btn-lg w-100" %>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- FAQ Section -->
+    <div class="row mt-5">
+      <div class="col-12">
+        <h3 class="text-center mb-4">Frequently Asked Questions</h3>
+        <div class="row">
+          <div class="col-md-6">
+            <div class="mb-4">
+              <h5>Can I upgrade or downgrade anytime?</h5>
+              <p class="text-muted">Yes! You can upgrade to Premium or downgrade to Free at any time from your organization settings.</p>
+            </div>
+            <div class="mb-4">
+              <h5>What happens when I downgrade?</h5>
+              <p class="text-muted">When downgrading to Free, you'll keep only your first project. Additional projects will be archived.</p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="mb-4">
+              <h5>Is there a free trial for Premium?</h5>
+              <p class="text-muted">You can start with the Free plan and upgrade to Premium when you need more projects.</p>
+            </div>
+            <div class="mb-4">
+              <h5>How many team members can I invite?</h5>
+              <p class="text-muted">Both plans support unlimited users per project. Invite as many team members as you need!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

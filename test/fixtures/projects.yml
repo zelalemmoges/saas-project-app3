@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  description: MyText
+  completion_date: 2025-08-01
+  organization: one
+
+two:
+  name: MyString
+  description: MyText
+  completion_date: 2025-08-01
+  organization: two

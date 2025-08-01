@@ -1,0 +1,186 @@
+<div class="container py-4">
+  <!-- Welcome Header -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="card bg-primary text-white">
+        <div class="card-body">
+          <h1 class="card-title mb-2">Welcome back, <%= current_user.first_name %>!</h1>
+          <p class="card-text mb-0">
+            <i class="fas fa-building me-2"></i><%= @current_organization.name %>
+          </p>
+          <p class="card-text">
+            <small class="opacity-75">
+              You're assigned to <%= pluralize(@projects.count, 'project') %>
+            </small>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Stats -->
+  <div class="row mb-4">
+    <div class="col-md-3">
+      <div class="card text-center">
+        <div class="card-body">
+          <h3 class="text-primary"><%= @projects.count %></h3>
+          <p class="card-text">My Projects</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-center">
+        <div class="card-body">
+          <h3 class="text-success"><%= @projects.sum { |p| p.artifacts.count } %></h3>
+          <p class="card-text">Total Files</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-center">
+        <div class="card-body">
+          <h3 class="text-info"><%= @recent_artifacts.count %></h3>
+          <p class="card-text">Recent Uploads</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-center">
+        <div class="card-body">
+          <h3 class="text-warning"><%= @current_organization.users.count %></h3>
+          <p class="card-text">Team Members</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Upload Section -->
+  <% if @projects.any? %>
+    <div class="row mb-4">
+      <div class="col-12">
+        <div class="card">
+          <div class="card-header">
+            <h5 class="mb-0">
+              <i class="bi bi-upload me-2"></i>Quick File Upload
+            </h5>
+          </div>
+          <div class="card-body">
+            <%= form_with model: [@projects.first, Artifact.new], local: true, multipart: true, class: "row g-3" do |form| %>
+              <div class="col-md-4">
+                <%= form.label :name, "File Name", class: "form-label" %>
+                <%= form.text_field :name, class: "form-control", placeholder: "Enter file name", required: true %>
+              </div>
+              <div class="col-md-4">
+                <%= form.label :file, "Choose File", class: "form-label" %>
+                <%= form.file_field :file, class: "form-control", required: true %>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">&nbsp;</label>
+                <div class="d-grid">
+                  <%= form.submit "Upload to #{@projects.first.name}", class: "btn btn-primary" %>
+                </div>
+              </div>
+            <% end %>
+            <% if @projects.count > 1 %>
+              <div class="mt-2">
+                <small class="text-muted">
+                  <i class="bi bi-info-circle me-1"></i>
+                  Uploading to your first project. Visit individual projects to upload to specific ones.
+                </small>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+  <% end %>
+
+  <div class="row">
+    <!-- My Projects -->
+    <div class="col-lg-8 mb-4">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0">My Projects</h5>
+        </div>
+        <div class="card-body">
+          <% if @projects.any? %>
+            <% @projects.each do |project| %>
+              <div class="card mb-3">
+                <div class="card-body">
+                  <div class="row align-items-center">
+                    <div class="col-md-8">
+                      <h6 class="card-title mb-1">
+                        <%= link_to project.name, project_path(project), class: "text-decoration-none" %>
+                      </h6>
+                      <p class="card-text text-muted mb-2"><%= truncate(project.description, length: 100) %></p>
+                      <div class="d-flex align-items-center">
+                        <small class="text-muted me-3">
+                          <i class="fas fa-users me-1"></i>
+                          <%= pluralize(project.users.count, 'member') %>
+                        </small>
+                        <small class="text-muted me-3">
+                          <i class="fas fa-file me-1"></i>
+                          <%= pluralize(project.artifacts.count, 'file') %>
+                        </small>
+                        <% if project.completion_date %>
+                          <small class="text-muted">
+                            <i class="fas fa-calendar me-1"></i>
+                            Due <%= project.completion_date.strftime("%b %d, %Y") %>
+                          </small>
+                        <% end %>
+                      </div>
+                    </div>
+                    <div class="col-md-4 text-end">
+                      <%= link_to "View Project", project_path(project), class: "btn btn-primary btn-sm" %>
+                      <%= link_to "Upload File", new_project_artifact_path(project), class: "btn btn-outline-secondary btn-sm" %>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            <% end %>
+          <% else %>
+            <div class="text-center py-4">
+              <i class="fas fa-project-diagram text-muted" style="font-size: 3rem;"></i>
+              <h5 class="mt-3 text-muted">No projects assigned</h5>
+              <p class="text-muted">Contact your admin to get assigned to projects</p>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="col-lg-4">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0">Recent Files</h5>
+        </div>
+        <div class="card-body">
+          <% if @recent_artifacts.any? %>
+            <% @recent_artifacts.each do |artifact| %>
+              <div class="d-flex align-items-center mb-3">
+                <div class="me-3">
+                  <i class="fas fa-file-alt text-primary"></i>
+                </div>
+                <div class="flex-grow-1">
+                  <h6 class="mb-1">
+                    <%= link_to artifact.name, project_artifact_path(artifact.project, artifact), class: "text-decoration-none" %>
+                  </h6>
+                  <small class="text-muted">
+                    <%= artifact.project.name %> • 
+                    <%= time_ago_in_words(artifact.created_at) %> ago
+                  </small>
+                </div>
+              </div>
+            <% end %>
+          <% else %>
+            <div class="text-center py-3">
+              <i class="fas fa-file text-muted" style="font-size: 2rem;"></i>
+              <p class="text-muted mt-2 mb-0">No recent files</p>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
